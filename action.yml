@@ -1,0 +1,56 @@
+name: 'DiffGoblin Visual Diff'
+description: 'Screenshot two URLs and post a visual diff as a PR comment. Catch visual regressions before they ship.'
+author: 'ShipGoblin'
+branding:
+  icon: 'eye'
+  color: 'green'
+
+inputs:
+  base-url:
+    description: 'URL to screenshot as baseline (e.g., your production site)'
+    required: true
+  head-url:
+    description: 'URL to screenshot as comparison (e.g., PR preview deploy)'
+    required: true
+  github-token:
+    description: 'GitHub token for posting PR comments and uploading artifacts'
+    required: false
+    default: ${{ github.token }}
+  threshold:
+    description: 'Pixel match threshold (0-1). Lower = more sensitive. Default 0.1'
+    required: false
+    default: '0.1'
+  fail-on-change:
+    description: 'Fail the action if visual changes are detected (true/false)'
+    required: false
+    default: 'false'
+  viewport-width:
+    description: 'Browser viewport width in pixels'
+    required: false
+    default: '1280'
+  viewport-height:
+    description: 'Browser viewport height in pixels'
+    required: false
+    default: '800'
+  wait-time:
+    description: 'Milliseconds to wait after page load for animations/lazy content'
+    required: false
+    default: '1000'
+
+outputs:
+  changed:
+    description: 'Whether visual changes were detected (true/false)'
+  change-percent:
+    description: 'Percentage of pixels that changed'
+  changed-pixels:
+    description: 'Number of pixels that changed'
+  diff-path:
+    description: 'Path to the diff image file'
+  base-screenshot-path:
+    description: 'Path to the base URL screenshot'
+  head-screenshot-path:
+    description: 'Path to the head URL screenshot'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
